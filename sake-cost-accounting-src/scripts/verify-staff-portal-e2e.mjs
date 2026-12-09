@@ -57,8 +57,8 @@ try {
   );
   await page.reload({ waitUntil: "domcontentloaded" });
   assert.equal(await page.locator("#portal-content").isVisible(), true);
-  assert.equal(await page.locator(".tool-item:visible").count(), 16);
-  assert.equal(await page.locator("#visible-count").innerText(), "16");
+  assert.equal(await page.locator(".tool-item:visible").count(), 17);
+  assert.equal(await page.locator("#visible-count").innerText(), "17");
   assert.equal(await page.locator("script[src*='googletagmanager.com']").count(), 1);
 
   const journalCard = page.locator('.tool-item[href="https://script.google.com/macros/s/AKfycbydJOF19Yr7rajctRI5pL0gIYzDoyk6HNbweEssnN4arlJdG4M64nD0iQ0EI9BZXyCZ/exec"]');
@@ -71,8 +71,8 @@ try {
   assert.equal(await archiveCard.getAttribute("data-category"), "other");
   assert.match(await archiveCard.innerText(), /月次決算体制の構築支援 実践勉強会アーカイブ/);
   await page.locator("#category-filter").selectOption("other");
-  assert.equal(await page.locator(".tool-item:visible").count(), 5);
-  assert.equal(await page.locator("#visible-count").innerText(), "5");
+  assert.equal(await page.locator(".tool-item:visible").count(), 6);
+  assert.equal(await page.locator("#visible-count").innerText(), "6");
   await page.getByRole("button", { name: "リセット" }).click();
 
   const extensionCard = page.locator('.tool-item[href="https://tkc-extension-library-matsumoto.takatrp0222.chatgpt.site/"]');
@@ -84,6 +84,18 @@ try {
   await page.getByPlaceholder("ツール名・業務内容で検索").fill("拡張機能");
   assert.equal(await page.locator(".tool-item:visible").count(), 1);
   assert.equal(await extensionCard.isVisible(), true);
+  await page.getByRole("button", { name: "リセット" }).click();
+
+  const recapUrl = "https://sumaho-keihi-review-1203.takatrp0222.chatgpt.site/";
+  const recapCard = page.locator(`#sumaho-keihi-review-1203[href="${recapUrl}"]`);
+  assert.equal(await recapCard.count(), 1);
+  assert.equal(await recapCard.getAttribute("data-category"), "other");
+  assert.equal(await recapCard.getAttribute("data-role"), "staff");
+  assert.equal(await recapCard.getAttribute("target"), "_blank");
+  assert.equal(await recapCard.getAttribute("rel"), "noopener");
+  await page.getByPlaceholder("ツール名・業務内容で検索").fill("システム委員会");
+  assert.equal(await page.locator(".tool-item:visible").count(), 1);
+  assert.equal(await recapCard.isVisible(), true);
   await page.getByRole("button", { name: "リセット" }).click();
 
   const voucherCard = page.locator('.tool-item[href="./demo-voucher/"]');
@@ -104,7 +116,7 @@ try {
   assert.equal(await invoiceCard.getAttribute("data-category"), "advice");
   assert.equal(await page.locator("#visible-count").innerText(), "1");
   await page.getByRole("button", { name: "リセット" }).click();
-  assert.equal(await page.locator(".tool-item:visible").count(), 16);
+  assert.equal(await page.locator(".tool-item:visible").count(), 17);
 
   await Promise.all([
     page.waitForNavigation({ waitUntil: "domcontentloaded" }),
