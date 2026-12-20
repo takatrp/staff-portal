@@ -57,8 +57,8 @@ try {
   );
   await page.reload({ waitUntil: "domcontentloaded" });
   assert.equal(await page.locator("#portal-content").isVisible(), true);
-  assert.equal(await page.locator(".tool-item:visible").count(), 17);
-  assert.equal(await page.locator("#visible-count").innerText(), "17");
+  assert.equal(await page.locator(".tool-item:visible").count(), 18);
+  assert.equal(await page.locator("#visible-count").innerText(), "18");
   assert.equal(await page.locator("script[src*='googletagmanager.com']").count(), 1);
 
   const journalCard = page.locator('.tool-item[href="https://script.google.com/macros/s/AKfycbydJOF19Yr7rajctRI5pL0gIYzDoyk6HNbweEssnN4arlJdG4M64nD0iQ0EI9BZXyCZ/exec"]');
@@ -66,13 +66,22 @@ try {
   assert.equal(await journalCard.getAttribute("data-category"), "advice");
   assert.match(await journalCard.innerText(), /仕訳自動化率集計ツール/);
 
+  const taxGuide = page.locator('#tax-reform-r9[href="https://tax-reform-r9-guide.takatrp0222.chatgpt.site/"]');
+  assert.equal(await taxGuide.getAttribute("data-role"), "staff");
+  assert.equal(await taxGuide.getAttribute("data-category"), "other");
+  assert.equal(await taxGuide.getAttribute("target"), "_blank");
+  await page.getByPlaceholder("ツール名・業務内容で検索").fill("R9");
+  assert.equal(await taxGuide.isVisible(), true);
+  assert.equal(await taxGuide.locator("img").evaluate(async img => { await img.decode(); return img.naturalWidth; }), 144);
+  await page.getByRole("button", { name: "リセット" }).click();
+
   const archiveCard = page.locator('.tool-item[href="https://takatrp.github.io/mirai-archive/"]');
   assert.equal(await archiveCard.count(), 1);
   assert.equal(await archiveCard.getAttribute("data-category"), "other");
   assert.match(await archiveCard.innerText(), /月次決算体制の構築支援 実践勉強会アーカイブ/);
   await page.locator("#category-filter").selectOption("other");
-  assert.equal(await page.locator(".tool-item:visible").count(), 6);
-  assert.equal(await page.locator("#visible-count").innerText(), "6");
+  assert.equal(await page.locator(".tool-item:visible").count(), 7);
+  assert.equal(await page.locator("#visible-count").innerText(), "7");
   await page.getByRole("button", { name: "リセット" }).click();
 
   const extensionCard = page.locator('.tool-item[href="https://tkc-extension-library-matsumoto.takatrp0222.chatgpt.site/"]');
@@ -108,7 +117,7 @@ try {
   await page.getByRole("button", { name: "リセット" }).click();
 
   await page.getByPlaceholder("ツール名・業務内容で検索").fill("消費税");
-  assert.equal(await page.locator(".tool-item:visible").count(), 4);
+  assert.equal(await page.locator(".tool-item:visible").count(), 5);
   await page.getByPlaceholder("ツール名・業務内容で検索").fill("経過措置");
   assert.equal(await page.locator(".tool-item:visible").count(), 1);
   const invoiceCard = page.locator('.tool-item[href="https://takatrp.github.io/invoice-transition-impact/"]');
@@ -116,7 +125,7 @@ try {
   assert.equal(await invoiceCard.getAttribute("data-category"), "advice");
   assert.equal(await page.locator("#visible-count").innerText(), "1");
   await page.getByRole("button", { name: "リセット" }).click();
-  assert.equal(await page.locator(".tool-item:visible").count(), 17);
+  assert.equal(await page.locator(".tool-item:visible").count(), 18);
 
   await Promise.all([
     page.waitForNavigation({ waitUntil: "domcontentloaded" }),
